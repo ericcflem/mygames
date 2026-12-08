@@ -470,10 +470,16 @@
   }
 }
 
+/*
+  Fade in while settling down into place. The offset is upward on purpose:
+  content nudged below the bottom edge (even for 0.2s) makes the browser
+  flash a scrollbar and the page jumps sideways; content above the top
+  edge never does.
+*/
 @keyframes rise-in {
   0% {
     opacity: 0;
-    transform: translateY(var(--motion-y, 10px));
+    transform: translateY(calc(-1 * var(--motion-y, 10px)));
   }
 
   to {
