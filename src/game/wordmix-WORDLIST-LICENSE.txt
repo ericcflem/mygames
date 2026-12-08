@@ -1,0 +1,5 @@
+Word lists derived from SCOWL (Spell Checker Oriented Word Lists)
+Copyright 2000-2011 Kevin Atkinson
+Permission to use, copy, modify, distribute and sell these word lists
+for any purpose is hereby granted without fee, provided this notice appears.
+https://wordlist.sourceforge.net/

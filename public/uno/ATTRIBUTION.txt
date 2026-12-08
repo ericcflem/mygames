@@ -1,0 +1,13 @@
+UNO-style card faces in faces/ are sliced from:
+
+  File:UNO_cards_deck.svg
+  https://commons.wikimedia.org/wiki/File:UNO_cards_deck.svg
+  Author: Dmitry Fomin
+  License: CC0 1.0 Universal (public domain)
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+The original sheet is kept as UNO_cards_deck.svg. The card back in backs/
+is original to this app, drawn in the same geometry and palette.
+
+This app calls the game Four Colors. UNO is a trademark of Mattel;
+this is an independent matching-cards game that uses public-domain art.

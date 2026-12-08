@@ -1,0 +1,4 @@
+Number cards 1–9, skip, and wild faces are from Dmitry Fomin's UNO_cards_deck.svg (CC0).
+10 / 11 / 12 faces in faces/ are composed from those same digit paths so the deck matches.
+
+https://commons.wikimedia.org/wiki/File:UNO_cards_deck.svg
