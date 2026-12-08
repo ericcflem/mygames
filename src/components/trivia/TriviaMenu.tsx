@@ -250,7 +250,7 @@ export function TriviaStatsOverlay() {
   const setStatsOpen = useTrivia((s) => s.setStatsOpen);
   return (
     <div className="absolute inset-0 z-40 flex items-center justify-center bg-felt-deep/70 p-4 backdrop-blur-sm">
-      <div className="flex max-h-[min(92dvh,46rem)] w-full max-w-md flex-col overflow-y-auto px-5 py-6">
+      <div className="flex max-h-[min(92dvh,46rem)] w-full max-w-md flex-col overflow-y-auto px-5 py-6 *:shrink-0">
         <h2 className="text-center font-display text-2xl text-ivory">Statistics</h2>
         <TriviaStats />
         <TriviaCatStats />
