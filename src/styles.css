@@ -471,25 +471,13 @@
 }
 
 /*
-  Fade in while settling down into place. The offset is upward on purpose:
-  content nudged below the bottom edge (even for 0.2s) makes the browser
-  flash a scrollbar and the page jumps sideways; content above the top
-  edge never does.
+  Menus and panels appear instantly, with no fade or slide. The class is kept
+  as a hook on those elements in case an entrance effect is wanted later.
+  (A slide that pushes content past the bottom edge, even briefly, makes the
+  browser flash a scrollbar and the page jump sideways.)
 */
-@keyframes rise-in {
-  0% {
-    opacity: 0;
-    transform: translateY(calc(-1 * var(--motion-y, 10px)));
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .rise-in {
-  animation: rise-in var(--motion-fast) var(--ease-out) both;
+  animation: none;
 }
 
 .countdown-num {
