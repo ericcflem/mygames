@@ -4,7 +4,7 @@ Table-top and pen-and-paper games: mahjong, solitaire, word games, puzzles and m
 It's a React app that builds into plain static files (HTML, CSS, JavaScript), so it
 needs no server. Saved stats and progress live in the browser.
 
-Planned home: https://ericcflem.github.io/mygames/ (not published yet)
+Live at https://ericcflem.github.io/mygames/
 
 ## Working on it locally
 
@@ -34,6 +34,6 @@ not `"/cards/..."`, so they still load when the site lives under `/mygames/`.
 
 ## Publishing
 
-`.github/workflows/site.yml` builds and tests every push. To publish, enable
-Settings → Pages → Source: **GitHub Actions** once, then run the
-**Build and publish** workflow from the Actions tab.
+Every push to `main` is tested, built and published automatically by
+`.github/workflows/site.yml`. If a test or the build fails, nothing is published
+and the live site stays as it was.

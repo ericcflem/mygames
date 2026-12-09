@@ -1,11 +1,11 @@
 name: Build and publish
 
-# On every push: install, run the game tests and build, so you'll see a red X
-# on GitHub if something breaks.
+# On every push to main: install, run the game tests, build, and publish to
+# https://ericcflem.github.io/mygames/ . If a test or the build fails, nothing
+# is published and you'll see a red X on GitHub; the live site stays as it was.
 #
-# Publishing to https://ericcflem.github.io/mygames/ happens ONLY when you start
-# this workflow by hand: Actions tab -> "Build and publish" -> "Run workflow".
-# (First time only: Settings -> Pages -> Source: "GitHub Actions".)
+# You can also re-run it by hand: Actions tab -> "Build and publish" -> "Run workflow".
+# (Needs Settings -> Pages -> Source: "GitHub Actions", which is already set.)
 
 on:
   push:
@@ -38,7 +38,6 @@ jobs:
           path: dist/client
 
   publish:
-    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     environment:
