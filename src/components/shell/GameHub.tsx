@@ -39,6 +39,7 @@ import { BogglePreview } from "@/components/boggle/BoggleBoard";
 import { TanglePreview } from "@/components/tangle/TangleBoard";
 import { PeaksPreview } from "@/components/tripeaks/TripeaksBoard";
 import { demoBoard } from "@/game/arrows";
+import { FullscreenButton } from "./FullscreenButton";
 
 const CARDS: Card[] = [
   { id: 1, suit: "spades", rank: 1, faceUp: true },
@@ -299,6 +300,9 @@ export function GameHub() {
       <div className="felt-vignette pointer-events-none absolute inset-0" />
       <div className="relative z-10 h-full min-h-0 overflow-y-auto px-4">
         <div className="rise-in mx-auto flex min-h-full w-full max-w-lg flex-col justify-center py-8 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] md:max-w-3xl">
+          <div className="-mt-2 mb-1 flex justify-end empty:hidden">
+            <FullscreenButton />
+          </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {GAMES.map((g) => (
               <button

@@ -27,6 +27,8 @@ export const Route = createRootRoute({
         },
         { rel: "stylesheet", href: appCss },
         { rel: "apple-touch-icon", href: asset("icon-180.png") },
+        // Lets Chrome on Android "Install" the site as a full-screen app.
+        { rel: "manifest", href: asset("manifest.webmanifest") },
       ],
     };
   },
