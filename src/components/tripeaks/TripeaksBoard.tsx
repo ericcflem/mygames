@@ -40,7 +40,12 @@ export function TripeaksBoard() {
   const availW = Math.max(0, box.w - pad * 2);
   const availH = Math.max(0, box.h - pad * 2);
   const fromW = (availW * 0.8 - 9 * hGap) / 10;
-  const fromH = (availH - vGap) / (RATIO * (3 * KY + 2));
+  // Height left for cards once the stock counter under the deck (text + margin)
+  // and a little room for card shadows are set aside, so the top row is never
+  // trimmed on short (landscape phone) screens.
+  const counterH = 20;
+  const shadowRoom = 6;
+  const fromH = (availH - vGap - counterH - shadowRoom) / (RATIO * (3 * KY + 2));
   const cardW = Math.max(26, Math.min(fromW, fromH, 140));
   const cardH = cardW * RATIO;
   const stepX = cardW + hGap;

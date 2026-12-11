@@ -25,15 +25,17 @@ describe("tripeaks", () => {
     for (let i = 0; i < 18; i++) assert.equal(s.tableau[i]!.faceUp, false);
   });
 
-  it("reverse deals empty waste and only the three peaks face up", () => {
+  it("reverse deals one card to the waste and only the three peaks face up", () => {
     const s = dealPeaks({ layout: "reverse", wrap: true, rand: () => 0.3 });
-    assert.equal(s.waste.length, 0);
-    assert.equal(s.stock.length, 24);
+    assert.equal(s.waste.length, 1);
+    assert.equal(s.waste[0]!.faceUp, true);
+    assert.equal(s.stock.length, 23);
     assert.equal(s.tableau[0]!.faceUp, true);
     assert.equal(s.tableau[1]!.faceUp, true);
     assert.equal(s.tableau[2]!.faceUp, true);
     for (let i = 3; i < 28; i++) assert.equal(s.tableau[i]!.faceUp, false);
-    assert.deepEqual(playableSlots(s).sort(), [0, 1, 2]);
+    // only peaks one rank away from the starting card can be played
+    for (const i of playableSlots(s)) assert.ok(i <= 2);
   });
 
   it("inverts covering so reverse peaks sit on the cards below", () => {

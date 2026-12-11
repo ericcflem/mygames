@@ -170,12 +170,10 @@ export function dealPeaks(
     card.faceUp = covers[i]!.length === 0;
     tableau.push(card);
   }
-  const waste: Pile = [];
-  if (layout === "classic") {
-    const first = cards.pop()!;
-    first.faceUp = true;
-    waste.push(first);
-  }
+  // Both layouts start with one card turned over onto the pile.
+  const first = cards.pop()!;
+  first.faceUp = true;
+  const waste: Pile = [first];
   return {
     tableau,
     stock: cards,

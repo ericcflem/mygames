@@ -169,17 +169,13 @@ export function TripeaksHelp() {
           {reverse ? (
             <>
               <li>Three peaks, 28 cards. Only the three top cards start face up. Clear those to open the cards beneath.</li>
-              <li>The waste starts empty, so your first play can be any of the three peaks.</li>
             </>
           ) : (
             <>
               <li>Three peaks, 28 cards. The bottom row of ten starts face up. Clear a card to uncover the ones it was sitting on.</li>
-              <li>Play to the hole card. A tableau card must be one rank higher or one rank lower. Suit does not matter.</li>
             </>
           )}
-          {reverse ? (
-            <li>After the first card, play a face-up, uncovered card that is one rank higher or lower than the hole. Suit does not matter.</li>
-          ) : null}
+          <li>Play to the hole card. A tableau card must be one rank higher or one rank lower. Suit does not matter.</li>
           <li>Aces wrap lets a king play on an ace and an ace on a king. No wrap treats those as blockers.</li>
           <li>If you cannot play, tap the stock to turn a new hole card. The stock is once through.</li>
           <li>Clear every peak card to win. Fewer cards left is a better round.</li>
