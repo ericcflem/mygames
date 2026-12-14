@@ -3209,7 +3209,9 @@
 
 .trivia-play {
   flex-direction: column;
-  justify-content: center;
+  /* "safe": centre when it fits, otherwise start at the top so the first line
+     of a long question can always be scrolled to. */
+  justify-content: safe center;
   align-items: center;
   gap: .7rem;
   height: 100%;
@@ -3323,6 +3325,53 @@
 .trivia-step {
   color: var(--color-muted);
   font-size: .8rem;
+}
+
+/* Phones held sideways: question on the left, answers on the right. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .trivia-play {
+    display: grid;
+    /* answers get the wider column so long ones stay on one line */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+      "cat choices"
+      "q choices"
+      "next choices";
+    grid-template-rows: auto auto auto;
+    align-content: safe center;
+    align-items: center;
+    column-gap: 1.5rem;
+    row-gap: .6rem;
+    max-width: 60rem;
+    margin-inline: auto;
+    padding-block: .25rem;
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  }
+  .trivia-cat {
+    grid-area: cat;
+    justify-self: center;
+    align-self: end;
+  }
+  .trivia-q {
+    grid-area: q;
+    justify-self: center;
+    /* same size as portrait phones use, rather than the large desktop size */
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  }
+  .trivia-next-wrap {
+    grid-area: next;
+    align-self: start;
+  }
+  .trivia-choices {
+    grid-area: choices;
+    justify-self: center;
+    width: min(100%, 34rem);
+    gap: .35rem;
+  }
+  .trivia-choice {
+    min-height: 2.45rem;
+    padding: .4rem .7rem;
+  }
 }
 
 .trivia-owl {
