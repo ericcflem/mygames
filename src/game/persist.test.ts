@@ -57,7 +57,7 @@ describe("normalizeRecords", () => {
     assert.equal(r.tableTheme, "solid-ink");
   });
 
-  it("keeps tripeaks fastest time and stock left", () => {
+  it("loads an old tripeaks save with one shared won/played count", () => {
     const r = normalizeRecords({
       version: 1,
       tripeaks: {
@@ -69,13 +69,27 @@ describe("normalizeRecords", () => {
         bestStock: { classicWrap: 8, classicPlain: null, reverseWrap: 3, reversePlain: null },
         continue: { classic: null, reverse: null },
       },
-    });
+    } as unknown as Parameters<typeof normalizeRecords>[0]);
+    assert.deepEqual(r.tripeaks.tally, { classic: { wins: 0, games: 0 }, reverse: { wins: 0, games: 0 } });
     assert.equal(r.tripeaks.bestLeft.classicWrap, 0);
     assert.equal(r.tripeaks.bestTime.classicWrap, 87.4);
     assert.equal(r.tripeaks.bestStock.classicWrap, 8);
     assert.equal(r.tripeaks.bestTime.classicPlain, null);
     assert.equal(r.tripeaks.bestStock.reverseWrap, 3);
     assert.equal(r.tripeaks.bestTime.reversePlain, null);
+  });
+
+  it("keeps tripeaks and reverse tripeaks won/played counts separate", () => {
+    const r = normalizeRecords({
+      version: 1,
+      tripeaks: {
+        tally: { classic: { wins: 4, games: 7 }, reverse: { wins: 1, games: 3 } },
+        wrap: false,
+      },
+    } as unknown as Parameters<typeof normalizeRecords>[0]);
+    assert.deepEqual(r.tripeaks.tally.classic, { wins: 4, games: 7 });
+    assert.deepEqual(r.tripeaks.tally.reverse, { wins: 1, games: 3 });
+    assert.equal(r.tripeaks.wrap, false);
   });
 
   it("defaults crossword records and keeps a continue fill", () => {

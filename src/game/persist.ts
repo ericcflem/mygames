@@ -191,9 +191,11 @@ export type SavedTripeaks = {
 
 export type TripeaksBestKey = "classicWrap" | "classicPlain" | "reverseWrap" | "reversePlain";
 
+export type PeaksTally = { wins: number; games: number };
+
 export type TripeaksRecords = {
-  wins: number;
-  games: number;
+  /** Won / played, kept separately for Tripeaks (classic) and Reverse Tripeaks. */
+  tally: Record<PeaksLayout, PeaksTally>;
   wrap: boolean;
   bestLeft: Record<TripeaksBestKey, number | null>;
   bestTime: Record<TripeaksBestKey, number | null>;
@@ -209,8 +211,7 @@ const emptyPeaksBest = (): Record<TripeaksBestKey, number | null> => ({
 });
 
 export const defaultTripeaks: TripeaksRecords = {
-  wins: 0,
-  games: 0,
+  tally: { classic: { wins: 0, games: 0 }, reverse: { wins: 0, games: 0 } },
   wrap: true,
   bestLeft: emptyPeaksBest(),
   bestTime: emptyPeaksBest(),
@@ -1273,12 +1274,20 @@ function parsePeaksBests(raw: unknown): Record<TripeaksBestKey, number | null> {
   };
 }
 
+function parsePeaksTally(raw: unknown): PeaksTally {
+  const t = raw && typeof raw === "object" ? (raw as Partial<PeaksTally>) : {};
+  const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0);
+  return { wins: n(t.wins), games: n(t.games) };
+}
+
 function parseTripeaks(raw: unknown): TripeaksRecords {
   const src = raw && typeof raw === "object" ? (raw as Partial<TripeaksRecords> & { continue?: unknown }) : {};
   const cont = src.continue && typeof src.continue === "object" ? (src.continue as { classic?: unknown; reverse?: unknown }) : {};
+  const tally = src.tally && typeof src.tally === "object" ? (src.tally as Partial<Record<PeaksLayout, unknown>>) : {};
+  // Older saves had one combined won/played count for both games. It can't be
+  // split between them, so each game starts its own count from zero.
   return {
-    wins: typeof src.wins === "number" ? src.wins : 0,
-    games: typeof src.games === "number" ? src.games : 0,
+    tally: { classic: parsePeaksTally(tally.classic), reverse: parsePeaksTally(tally.reverse) },
     wrap: src.wrap !== false,
     bestLeft: parsePeaksBests(src.bestLeft),
     bestTime: parsePeaksBests(src.bestTime),

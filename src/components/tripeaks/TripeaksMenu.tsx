@@ -71,6 +71,7 @@ export function TripeaksMenu() {
   const reverse = useGame((s) => s.records.activeGame === "revpeaks");
   const rec = useGame((s) => s.records.tripeaks);
   const saved = rec.continue[reverse ? "reverse" : "classic"];
+  const tally = rec.tally[reverse ? "reverse" : "classic"];
   const bestKey = reverse ? (rec.wrap ? "reverseWrap" : "reversePlain") : rec.wrap ? "classicWrap" : "classicPlain";
   const best = rec.bestLeft[bestKey];
   const fastest = rec.bestTime?.[bestKey] ?? null;
@@ -136,8 +137,8 @@ export function TripeaksMenu() {
           <div className="rounded-md bg-felt-deep/50 p-3 ring-1 ring-ivory/10">
             <dt className="text-xs text-muted">Cleared</dt>
             <dd className="font-sans text-lg tabular-nums text-ivory">
-              {rec.wins}
-              <span className="text-muted"> / {rec.games}</span>
+              {tally.wins}
+              <span className="text-muted"> / {tally.games}</span>
             </dd>
           </div>
           <div className="rounded-md bg-felt-deep/50 p-3 ring-1 ring-ivory/10">

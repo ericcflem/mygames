@@ -85,8 +85,13 @@ function finish(state: TripeaksState, elapsed: number) {
   }
   write({
     ...r,
-    wins: r.wins + (state.won ? 1 : 0),
-    games: r.games + 1,
+    tally: {
+      ...r.tally,
+      [state.layout]: {
+        wins: r.tally[state.layout].wins + (state.won ? 1 : 0),
+        games: r.tally[state.layout].games + 1,
+      },
+    },
     bestLeft: { ...r.bestLeft, [key]: prev == null ? left : Math.min(prev, left) },
     bestTime: times,
     bestStock: stock,
