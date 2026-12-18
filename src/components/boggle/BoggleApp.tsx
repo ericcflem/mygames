@@ -86,7 +86,7 @@ export function BoggleApp() {
         ) : (
           <>
             <BoggleTopBar />
-            <div className="relative min-h-0 flex-1">
+            <div className="relative isolate min-h-0 flex-1">
               <BoggleBoard />
             </div>
             <BoggleToolBar />

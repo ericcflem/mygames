@@ -65,7 +65,7 @@ export function PipesApp() {
         ) : (
           <>
             <PipesTopBar />
-            <div className="relative min-h-0 flex-1">
+            <div className="relative isolate min-h-0 flex-1">
               <PipesBoard />
               {phase === "won" ? <PipesOver /> : null}
             </div>

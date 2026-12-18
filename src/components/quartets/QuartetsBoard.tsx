@@ -20,7 +20,7 @@ export function QuartetsBoard() {
   const ready = selected.length === 4 && phase === "playing";
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col items-center gap-3 px-3 pb-3">
+    <div className="isolate flex min-h-0 flex-1 flex-col items-center gap-3 px-3 pb-3">
       <div className="qt-stage flex min-w-0 flex-col items-center gap-2 overflow-y-auto pt-1">
         {solved.map((g) => (
           <div key={g.category} className={cn("qt-bar", `is-${g.difficulty}`)}>

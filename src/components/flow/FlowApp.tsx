@@ -48,7 +48,7 @@ export function FlowApp() {
         ) : (
           <>
             <FlowTopBar />
-            <div className="relative min-h-0 flex-1">
+            <div className="relative isolate min-h-0 flex-1">
               <FlowBoard />
               {phase === "won" ? <FlowOver /> : null}
             </div>

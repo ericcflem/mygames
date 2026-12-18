@@ -65,7 +65,7 @@ export function SortApp() {
         ) : (
           <>
             <SortTopBar />
-            <div className="relative min-h-0 flex-1">
+            <div className="relative isolate min-h-0 flex-1">
               <SortBoard />
               {phase === "won" ? <SortOver /> : null}
               {phase === "paused" ? <SortPause /> : null}

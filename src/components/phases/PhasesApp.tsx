@@ -53,7 +53,7 @@ export function PhasesApp() {
         ) : (
           <>
             <PhasesTopBar />
-            <div className="relative min-h-0 flex-1 overflow-hidden">
+            <div className="relative isolate min-h-0 flex-1 overflow-hidden">
               <PhasesBoard />
               {phase === "over" ? <PhasesOver /> : null}
             </div>

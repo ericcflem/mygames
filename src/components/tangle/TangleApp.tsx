@@ -147,7 +147,7 @@ export function TangleApp() {
         ) : (
           <>
             <TangleTopBar />
-            <div className="relative min-h-0 flex-1">
+            <div className="relative isolate min-h-0 flex-1">
               <TangleBoard />
               {phase === "over" ? <TangleOver /> : null}
             </div>

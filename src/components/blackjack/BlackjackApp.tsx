@@ -82,7 +82,7 @@ export function BlackjackApp() {
         ) : (
           <>
             <BlackjackTopBar />
-            <div className="relative min-h-0 flex-1">
+            <div className="relative isolate min-h-0 flex-1">
               <BlackjackBoard />
             </div>
             <BlackjackToolBar />
