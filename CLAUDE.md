@@ -5,6 +5,12 @@ him (on a Windows PC and an Android phone, often in landscape for the card games
 Live at https://ericcflem.github.io/mygames/. Originally built with Grok, moved here
 in December 2026 and cleaned up.
 
+**Keep this file current.** When Eric states a new preference, changes or drops an
+existing one, or a decision is made that a future chat would need to know (a new
+convention, a saved-data change, how something is tested), update this file in the
+same change and mention it in the commit message. Edit the relevant section rather
+than appending notes at the end, and remove anything that's no longer true.
+
 ## How the project works
 
 - React 19 + TanStack Start, **pre-rendered to plain static files** (`vite build` →
