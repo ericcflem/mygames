@@ -6,6 +6,9 @@ needs no server. Saved stats and progress live in the browser.
 
 Live at https://ericcflem.github.io/mygames/
 
+Project notes, conventions and preferences for anyone (or any AI assistant) working
+on it are in [CLAUDE.md](CLAUDE.md).
+
 ## Working on it locally
 
 Needs [Node.js](https://nodejs.org) 22 or newer.
